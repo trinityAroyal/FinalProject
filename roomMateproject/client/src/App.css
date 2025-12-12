@@ -1,0 +1,701 @@
+/* App.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(10px, 3vw, 30px);
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  margin-top: 20px;
+  /* CHANGED: Added responsive padding and margin */
+  padding: clamp(20px, 4vw, 40px);
+  margin-top: clamp(10px, 2vw, 20px);
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: #e9ecef;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.step-indicator {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Welcome Page */
+.welcome-container {
+  text-align: center;
+  padding: 60px 40px;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(30px, 8vw, 60px) clamp(20px, 4vw, 40px);
+}
+
+.welcome-container h1 {
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(32px, 6vw, 48px);
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #6b7280;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(16px, 2.5vw, 18px);
+  margin-bottom: clamp(20px, 4vw, 40px);
+}
+
+/* Step Containers */
+.step-container h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #1f2937;
+  /* CHANGED: Added responsive font size and margin */
+  font-size: clamp(22px, 4vw, 28px);
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.form-group {
+  margin-bottom: 30px;
+  /* CHANGED: Added responsive margin */
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.form-group label {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #374151;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+  /* CHANGED: Added responsive padding and font size */
+  padding: clamp(10px, 2vw, 12px) clamp(12px, 2.5vw, 16px);
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Sliders */
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  /* CHANGED: Made responsive for mobile */
+  flex-wrap: wrap;
+}
+
+.slider-label {
+  font-size: 14px;
+  color: #6b7280;
+  min-width: 60px;
+  /* CHANGED: Added responsive min-width */
+  min-width: clamp(50px, 8vw, 60px);
+}
+
+.slider {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e7eb;
+  outline: none;
+  -webkit-appearance: none;
+  /* CHANGED: Minimum width for slider */
+  min-width: 150px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4f46e5;
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  /* CHANGED: Responsive thumb size */
+  width: clamp(20px, 3vw, 24px);
+  height: clamp(20px, 3vw, 24px);
+}
+
+.slider-value {
+  text-align: center;
+  margin-top: 10px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Range Inputs */
+.range-container {
+  background: white; /* CHANGED: Changed from #f9fafb to white */
+  padding: 20px;
+  border-radius: 8px;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(15px, 2.5vw, 20px);
+}
+
+.range-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.range-input-group {
+  flex: 1;
+}
+
+.range-input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  /* CHANGED: Added responsive padding and font size */
+  padding: clamp(10px, 2vw, 12px);
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.range-dash {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6b7280;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+/* Budget Container */
+.budget-container {
+  background: white; /* CHANGED: Changed from #f9fafb to white */
+  padding: 20px;
+  border-radius: 8px;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(15px, 2.5vw, 20px);
+}
+
+.budget-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.budget-inputs input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: center;
+  /* CHANGED: Added responsive padding and font size */
+  padding: clamp(10px, 2vw, 12px);
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.budget-dash {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6b7280;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+/* Buttons */
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #e5e7eb;
+  /* CHANGED: Added responsive margins and padding */
+  margin-top: clamp(30px, 4vw, 40px);
+  padding-top: clamp(20px, 3vw, 30px);
+}
+
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  /* CHANGED: Added responsive padding and font size */
+  padding: clamp(12px, 2vw, 14px) clamp(24px, 3vw, 32px);
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+.btn-large {
+  padding: 16px 48px;
+  font-size: 18px;
+  /* CHANGED: Added responsive padding and font size */
+  padding: clamp(14px, 2.5vw, 16px) clamp(36px, 4vw, 48px);
+  font-size: clamp(16px, 2.5vw, 18px);
+}
+
+/* Results Page */
+.results-container {
+  text-align: center;
+}
+
+.matches-found {
+  text-align: left;
+}
+
+.matches-count {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #4f46e5;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(18px, 3vw, 20px);
+}
+
+.match-card {
+  background: white; /* CHANGED: Changed from #f9fafb to white */
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #e5e7eb;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(18px, 3vw, 24px);
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  /* CHANGED: Responsive flex layout for small screens */
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.match-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(18px, 3vw, 20px);
+}
+
+.match-age {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.match-details {
+  margin-bottom: 16px;
+}
+
+.match-occupation {
+  font-weight: 500;
+  color: #4f46e5;
+  margin-bottom: 4px;
+}
+
+.match-location {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.match-bio {
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.match-score {
+  display: inline-block;
+  background: #10b981;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+/* No Matches */
+.no-matches {
+  padding: 40px 20px;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(30px, 4vw, 40px) clamp(15px, 2vw, 20px);
+}
+
+.no-matches-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(48px, 8vw, 64px);
+}
+
+.no-matches h3 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 16px;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(20px, 4vw, 24px);
+}
+
+.no-matches p {
+  color: #6b7280;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.profile-summary {
+  background: white; /* CHANGED: Changed from #f9fafb to white */
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  /* CHANGED: Added responsive padding */
+  padding: clamp(18px, 3vw, 24px);
+}
+
+.profile-summary h4 {
+  font-size: 18px;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+
+.summary-details div {
+  margin-bottom: 8px;
+  color: #4b5563;
+}
+
+.results-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    margin-top: 10px;
+    /* CHANGED: Adjusted for very small screens */
+    padding: 15px;
+    margin-top: 5px;
+  }
+  
+  .welcome-container {
+    padding: 40px 20px;
+    /* CHANGED: Adjusted for very small screens */
+    padding: 30px 15px;
+  }
+  
+  .welcome-container h1 {
+    font-size: 36px;
+    /* CHANGED: Smaller font for mobile */
+    font-size: 28px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .range-inputs {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .budget-inputs {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .navigation-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .results-actions {
+    flex-direction: column;
+  }
+  
+  /* CHANGED: Added responsive slider container */
+  .slider-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  
+  .slider-label {
+    text-align: center;
+    min-width: auto;
+  }
+  
+  .slider {
+    min-width: 100%;
+  }
+}
+
+/* Eating Habits & Allergies Styles */
+.eating-habits-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.allergy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: white; /* CHANGED: Changed from #f9fafb to white */
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.checkbox-option:hover {
+  background: white;
+  border-color: #d1d5db;
+}
+
+.checkbox-option input[type="checkbox"],
+.checkbox-option input[type="radio"] {
+  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.checkbox-option label {
+  cursor: pointer;
+  user-select: none;
+  flex: 1;
+  color: #374151;
+}
+
+.checkbox-option input[type="checkbox"]:checked + label,
+.checkbox-option input[type="radio"]:checked + label {
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+.checkbox-option input[type="checkbox"]:checked ~ .checkbox-option,
+.checkbox-option input[type="radio"]:checked ~ .checkbox-option {
+  background: #eef2ff;
+  border-color: #4f46e5;
+}
+
+.form-hint {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  /* CHANGED: Added responsive font size */
+  font-size: clamp(12px, 1.8vw, 14px);
+}
+
+/* Responsive design for checkboxes */
+@media (max-width: 768px) {
+  .eating-habits-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .allergy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .allergy-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* CHANGED: Added extra small screen adjustments */
+  .container {
+    padding: 12px;
+    border-radius: 8px;
+  }
+  
+  .step-container h2 {
+    font-size: 20px;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+  }
+}
+
+/* Textarea specific styles for food notes */
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s;
+  /* CHANGED: Added responsive padding and font size */
+  padding: clamp(10px, 2vw, 12px) clamp(12px, 2.5vw, 16px);
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+/* Selected state styling */
+.checkbox-option.selected {
+  background: #eef2ff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+/* Radio button specific styling */
+input[type="radio"] {
+  accent-color: #4f46e5;
+}
+
+/* Checkbox specific styling */
+input[type="checkbox"] {
+  accent-color: #4f46e5;
+}
+
+/* CHANGED: Added viewport unit adjustments for very large screens */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 900px;
+  }
+  
+  .progress-container {
+    max-width: 900px;
+  }
+}
+
+/* CHANGED: Added touch-friendly sizing for mobile devices */
+@media (max-width: 480px) {
+  input, select, textarea, button {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .btn {
+    min-height: 44px; /* Touch-friendly button size */
+  }
+  
+  .checkbox-option {
+    min-height: 44px; /* Touch-friendly checkbox size */
+  }
+} 
